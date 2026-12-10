@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cllgmt0j8wdec"]
+
+[ext_resource type="PackedScene" uid="uid://sqehhwlf0mxy" path="res://BaseCharacter.tscn" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://d04i5op16tdcd" path="res://Player.gd" id="2_kpjcp"]
+
+[node name="CharacterBody2D" unique_id=966055205 instance=ExtResource("1_xhfnw")]
+script = ExtResource("2_kpjcp")
