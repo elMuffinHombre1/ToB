@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat/abilities/ActionData.gd" id="1_lks32"]
+
+[resource]
+script = ExtResource("1_lks32")
+display_name = "Potion"
+kind = 1
+animation = &"use_item"
+accuracy = 0
+min_range = 0
+max_range = 0
+requires_line_of_sight = false
+item_id = &"potion"
+heal_amount = 40

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cwxqt30wcr0wr"]
+
+[ext_resource type="Script" uid="uid://bmciatc0ndddr" path="res://main/BattleTest.gd" id="1_81y3e"]
+[ext_resource type="Resource" uid="uid://xgqxbuf276b4" path="res://dungeon/rooms/test_fight.tres" id="2_p3icw"]
+[ext_resource type="Script" uid="uid://bywws4n2oat17" path="res://core/grid/HexGrid.gd" id="3_egdy1"]
+[ext_resource type="Script" uid="uid://dxnsaetlobwv5" path="res://core/camera/CameraRig.gd" id="4_l5umb"]
+[ext_resource type="PackedScene" path="res://entities/player/Player.tscn" id="5_laggx"]
+[ext_resource type="Script" uid="uid://dtxjn5y4t86j5" path="res://core/turns/TurnManager.gd" id="6_x7ng4"]
+[ext_resource type="Script" uid="uid://hqmjh47raq1t" path="res://entities/enemies/_shared/ai/EnemyAI.gd" id="7_elrm8"]
+[ext_resource type="Script" uid="uid://bta72ica7x5jb" path="res://combat/PostCombat.gd" id="8_fie5t"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2hano"]
+sky_top_color = Color(0.32, 0.36, 0.48, 1)
+sky_horizon_color = Color(0.62, 0.6, 0.58, 1)
+ground_bottom_color = Color(0.16, 0.15, 0.17, 1)
+ground_horizon_color = Color(0.62, 0.6, 0.58, 1)
+
+[sub_resource type="Sky" id="Sky_mss0s"]
+sky_material = SubResource("ProceduralSkyMaterial_2hano")
+
+[sub_resource type="Environment" id="Environment_33cyx"]
+background_mode = 2
+sky = SubResource("Sky_mss0s")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[node name="BattleTest" type="Node3D" unique_id=256557430]
+script = ExtResource("1_81y3e")
+encounter = ExtResource("2_p3icw")
+
+[node name="HexGrid" type="Node3D" parent="." unique_id=1653519593]
+script = ExtResource("3_egdy1")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1303964512]
+script = ExtResource("4_l5umb")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1731309270]
+current = true
+fov = 50.0
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=241695095]
+transform = Transform3D(0.81915206, -0.46984634, 0.32898995, 0, 0.57357645, 0.81915206, -0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=779283993]
+environment = SubResource("Environment_33cyx")
+
+[node name="Player" parent="." unique_id=1682759794 instance=ExtResource("5_laggx")]
+
+[node name="TurnManager" type="Node" parent="." unique_id=763338946]
+script = ExtResource("6_x7ng4")
+
+[node name="EnemyAI" type="Node" parent="." unique_id=393489176 node_paths=PackedStringArray("turn_manager")]
+script = ExtResource("7_elrm8")
+turn_manager = NodePath("../TurnManager")
+
+[node name="PostCombat" type="Node" parent="." unique_id=1365554492 node_paths=PackedStringArray("turn_manager")]
+script = ExtResource("8_fie5t")
+turn_manager = NodePath("../TurnManager")

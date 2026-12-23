@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/common/BaseCharacter.tscn" id="1_base"]
+[ext_resource type="Script" path="res://entities/player/Player.gd" id="2_script"]
+[ext_resource type="Resource" path="res://entities/player/player_stats.tres" id="3_stats"]
+[ext_resource type="Script" path="res://combat/abilities/ActionData.gd" id="4_actiondata"]
+[ext_resource type="Resource" path="res://combat/abilities/basic_attack.tres" id="5_basic"]
+[ext_resource type="Resource" path="res://combat/abilities/special_attack.tres" id="6_special"]
+[ext_resource type="Resource" path="res://combat/abilities/potion.tres" id="7_potion"]
+
+[node name="Player" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+stats = ExtResource("3_stats")
+actions = Array[ExtResource("4_actiondata")]([ExtResource("5_basic"), ExtResource("6_special"), ExtResource("7_potion")])
+
+[node name="Visual" parent="." index="0"]
+tint = Color(0.35, 0.6, 1, 1)

@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://entities/common/BaseCharacter.gd" id="1_dneoy"]
+[ext_resource type="Script" path="res://entities/common/CharacterAnimator.gd" id="2_t2kb3"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_b4djf"]
+radius = 0.32
+height = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_o6tiu"]
+size = Vector3(0.18, 0.12, 0.2)
+
+[node name="BaseCharacter" type="CharacterBody3D"]
+script = ExtResource("1_dneoy")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("2_t2kb3")
+
+[node name="Body" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CapsuleMesh_b4djf")
+
+[node name="Facing" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.33)
+mesh = SubResource("BoxMesh_o6tiu")
+
+[node name="HPLabel" type="Label3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+pixel_size = 0.0011
+billboard = 1
+no_depth_test = true
+fixed_size = true
+text = "Name 0/0"
+outline_size = 10

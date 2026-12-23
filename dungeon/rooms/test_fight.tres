@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://xgqxbuf276b4"]
+
+[ext_resource type="PackedScene" path="res://entities/enemies/goblin/Goblin.tscn" id="1_mhjxt"]
+[ext_resource type="Script" uid="uid://bdf5iv2pmsblt" path="res://dungeon/rooms/EncounterData.gd" id="2_wwfr4"]
+
+[resource]
+script = ExtResource("2_wwfr4")
+display_name = "Test fight"
+enemies = Array[PackedScene]([ExtResource("1_mhjxt"), ExtResource("1_mhjxt")])

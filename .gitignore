@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Visual Studio cache
+.vs/
+
+# Old Unreal project (keep out of this repo)
+Game/

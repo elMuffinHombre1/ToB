@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://blc4712od2hqg"]
+
+[ext_resource type="Script" uid="uid://d183tutx2b47h" path="res://entities/common/CharacterStats.gd" id="1_01d8e"]
+
+[resource]
+script = ExtResource("1_01d8e")
+max_health = 120
+attack = 15
+magic_attack = 12
+accuracy = 5
+defence = 15
+speed = 6
+max_ap = 10

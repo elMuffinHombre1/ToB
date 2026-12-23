@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ActionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat/abilities/ActionData.gd" id="1_hdl6e"]
+
+[resource]
+script = ExtResource("1_hdl6e")
+display_name = "Special Attack"
+ap_cost = 3
+animation = &"special"
+damage_type = 1
+flat_damage = 20
+accuracy = 80
+max_range = 3
+requires_line_of_sight = false
