@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cllgmt0j8wdec"]
+
+[ext_resource type="PackedScene" uid="uid://sqehhwlf0mxy" path="res://Scenes/BaseCharacter.tscn" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://d04i5op16tdcd" path="res://Scripts/Player.gd" id="2_kpjcp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uivev"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dvpr4"]
+
+[node name="CharacterBody2D" unique_id=966055205 instance=ExtResource("1_xhfnw")]
+script = ExtResource("2_kpjcp")
+special_attack_cost = 50
+special_attack_multiplier = 3
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=92139113]
+sprite_frames = SubResource("SpriteFrames_uivev")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=123487039]
+shape = SubResource("CircleShape2D_dvpr4")
